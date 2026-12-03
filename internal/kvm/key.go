@@ -63,7 +63,7 @@ func Signer() (deviceKey ssh.Signer, err error) {
 		return nil, fmt.Errorf("could not perform hkdf, %v", err)
 	}
 
-	pk, err := keygen.ECDSA(elliptic.P256(), key)
+	pk, err := keygen.ECDSA(elliptic.P384(), key)
 
 	if err != nil {
 		return nil, fmt.Errorf("could not perform keygen, %v", err)
