@@ -13,7 +13,7 @@ require (
 	github.com/usbarmory/go-boot v1.9.2-0.20261116132820-3fe9c51c0a9d
 	github.com/usbarmory/go-net v0.0.0-20261123075119-26f36caf8130
 	github.com/usbarmory/tamago v1.27.5-0.20261124145423-97c5fb131e5e
-	golang.org/x/crypto v0.57.0
+	golang.org/x/crypto v0.59.0
 	golang.org/x/crypto/x509roots/fallback v0.0.0-20261020153306-9f2b28d4331a
 )
 
@@ -35,8 +35,8 @@ require (
 	github.com/ulikunitz/xz v0.5.15 // indirect
 	go.uber.org/multierr v1.11.0 // indirect
 	golang.org/x/exp v0.0.0-20250711185948-6ae5c78190dc // indirect
-	golang.org/x/sys v0.48.0 // indirect
-	golang.org/x/term v0.46.0 // indirect
+	golang.org/x/sys v0.50.0 // indirect
+	golang.org/x/term v0.48.0 // indirect
 	golang.org/x/time v0.15.0 // indirect
 	google.golang.org/protobuf v1.36.11 // indirect
 	gvisor.dev/gvisor v0.0.0-20261123062844-83df8eae069e // indirect
