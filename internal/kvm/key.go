@@ -6,15 +6,11 @@
 package kvm
 
 import (
-	"crypto/elliptic"
 	"crypto/hkdf"
 	"crypto/sha256"
-	"crypto/x509"
-	"encoding/pem"
 	"fmt"
 	"runtime/goos"
 
-	"filippo.io/keygen"
 	"golang.org/x/crypto/ssh"
 
 	"github.com/usbarmory/tamago/kvm/sev"
@@ -59,26 +55,17 @@ func Signer() (deviceKey ssh.Signer, err error) {
 		return nil, fmt.Errorf("could not derive key, %v", err)
 	}
 
-	if key, err = hkdf.Key(sha256.New, key, nil, "ssh-host-key/ecdsa-p256/v1", sha256.BlockSize); err != nil {
+	algo := ssh.KeyAlgoMLDSA44Ed25519
+
+	if key, err = hkdf.Key(sha256.New, key, nil, algo, sha256.BlockSize); err != nil {
 		return nil, fmt.Errorf("could not perform hkdf, %v", err)
 	}
 
-	pk, err := keygen.ECDSA(elliptic.P384(), key)
+	pk, err := ssh.NewCompositePrivateKey(ssh.KeyAlgoMLDSA44Ed25519, key)
 
 	if err != nil {
 		return nil, fmt.Errorf("could not perform keygen, %v", err)
 	}
 
-	der, err := x509.MarshalECPrivateKey(pk)
-
-	if err != nil {
-		return nil, fmt.Errorf("could not marshal key, %v", err)
-	}
-
-	pemBlock := &pem.Block{
-		Type:  "EC PRIVATE KEY",
-		Bytes: der,
-	}
-
-	return ssh.ParsePrivateKey(pem.EncodeToMemory(pemBlock))
+	return ssh.NewSignerFromKey(pk)
 }
