@@ -8,12 +8,9 @@ package cmd
 import (
 	"context"
 	"fmt"
-	"log"
 	"net"
-	"net/http"
 	_ "net/http/pprof"
 	"regexp"
-	"strings"
 
 	"github.com/usbarmory/go-net"
 
@@ -23,8 +20,6 @@ import (
 
 	// maintained set of TLS roots for any potential TLS client requests
 	_ "golang.org/x/crypto/x509roots/fallback"
-
-	"github.com/usbarmory/tamago-sev-example/internal/ssh"
 )
 
 const receiveMask = uefi.EFI_SIMPLE_NETWORK_RECEIVE_UNICAST |
@@ -95,14 +90,7 @@ func netCmd(_ *shell.Interface, arg []string) (res string, err error) {
 	net.SocketFunc = iface.Stack.Socket
 
 	if len(arg[3]) > 0 {
-		ip, _, _ := strings.Cut(arg[0], `/`)
-
-		log.Printf("starting debug servers:\n")
-		log.Printf("\thttp://%s:80/debug/pprof\n", ip)
-		log.Printf("\tssh://%s:22\n", ip)
-
-		go ssh.Start(Banner)
-		go http.ListenAndServe(":80", nil)
+		startDebugServices(arg[0], mac)
 	}
 
 	return fmt.Sprintf("network initialized (%s %s)\n", arg[0], mac), nil
