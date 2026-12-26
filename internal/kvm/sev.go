@@ -39,7 +39,7 @@ func initSharedDMA(ghcb *sev.GHCB, dmaSize int) (err error) {
 	chunk := sev.MaxPSCEntries * uint64(4096)
 
 	for s := start; s < end; s += chunk {
-		if err = ghcb.PageStateChange(start, start+chunk, sev.PAGE_SIZE_4K, false); err != nil {
+		if err = ghcb.PageStateChange(s, s+chunk, sev.PAGE_SIZE_4K, false); err != nil {
 			return
 		}
 	}
